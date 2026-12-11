@@ -8,6 +8,9 @@ Categorías: **Añadido** (funciones nuevas), **Cambiado** (comportamiento o est
 
 ## [Sin publicar]
 
+### Añadido
+- Dificultad progresiva: cada 10 puntos los copos aumentan su velocidad (máximo 250).
+
 ## [0.3] - 2026-12-11
 
 ### Añadido

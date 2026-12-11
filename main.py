@@ -109,13 +109,15 @@ info.start_countdown(DURACION)
 
 def on_update_interval():
     global snowflake
+    # Dificultad progresiva: cada 10 puntos los copos van más rápidos (máximo 250)
+    velocidad = min(125 + info.score() // 10 * 20, 250)
     snowflake = sprites.create_projectile_from_side(simplified.choose_random_image(assets.image("""
                 snowflake2
                 """),
             assets.image("""
                 snowflake1
                 """)),
-        randint(-125, 125),
+        randint(-velocidad, velocidad),
         0)
     snowflake.y = randint(30, 80)
 game.on_update_interval(300, on_update_interval)
