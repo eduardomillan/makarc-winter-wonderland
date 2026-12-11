@@ -8,6 +8,8 @@ Categorías: **Añadido** (funciones nuevas), **Cambiado** (comportamiento o est
 
 ## [Sin publicar]
 
+## [0.3] - 2026-12-11
+
 ### Añadido
 - Vidas: 3 vidas; se pierde una al salir un copo sin atrapar y la partida acaba al llegar a 0.
 
