@@ -42,10 +42,36 @@ scene.on_hit_wall(SpriteKind.Active, on_hit_wall)
 
 # Copos que atrapa el activo
 
+# Vidas: se pierde una vida por cada copo que sale sin ser atrapado
+caught = False
+
+
 def on_on_overlap(sprite2, other_sprite):
+    global caught
+    caught = True
     other_sprite.destroy()
     info.change_score_by(1)
+
+
 sprites.on_overlap(SpriteKind.Active, SpriteKind.projectile, on_on_overlap)
+
+
+def on_destroyed(sprite):
+    global caught
+    if caught:
+        caught = False
+    else:
+        info.change_life_by(-1)
+
+
+sprites.on_destroyed(SpriteKind.projectile, on_destroyed)
+
+
+def on_life_zero():
+    game.game_over(False)
+
+
+info.on_life_zero(on_life_zero)
 
 snowflake: Sprite = None
 seesaw: Sprite = None
@@ -76,6 +102,7 @@ seesaw.bottom = 120
 DURACION = 15
 
 # Inicio
+info.set_life(3)
 game.splash("Press the (A) button to", "jump and catch snowflakes!")
 info.start_countdown(DURACION)
 # Crear copos de nieve que vuelan desde un lateral
