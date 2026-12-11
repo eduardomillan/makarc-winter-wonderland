@@ -8,6 +8,8 @@ Categorías: **Añadido** (funciones nuevas), **Cambiado** (comportamiento o est
 
 ## [Sin publicar]
 
+## [0.1] - 2026-12-11
+
 ### Cambiado
 - `main.py` sigue el juego original del tutorial: personaje activo que rebota en las plataformas, balancín que cambia de imagen (`tiltRight`, `tiltLeft`, `lessTilt`) al chocar, copos como proyectiles y cuenta atrás de 15 s.
 - Posiciones iniciales de `leftie` (20, 7) y `rightie` (140, 104), como en el tutorial.
