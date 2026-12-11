@@ -34,6 +34,21 @@ rightie = sprites.create(img("""
 
 rightie.set_position(140, 104)
 
+# Balancín: cambia de posición cada 2 segundos o al pulsar A
+TILTS = ["tiltRight", "tiltLeft", "lessTilt"]
+tilt_index = 0
+seesaw = sprites.create(assets.image(TILTS[0]), SpriteKind.default)
+seesaw.bottom = 120
+
+
+def change_tilt():
+    global tilt_index
+    tilt_index = (tilt_index + 1) % 3
+    seesaw.set_image(assets.image(TILTS[tilt_index]))
+
+
+game.on_update_interval(2000, change_tilt)
+
 # Marcador
 info.set_score(0)
 
@@ -48,6 +63,8 @@ def on_a_pressed():
 
     if rightie.bottom >= 104:
         rightie.vy = -250
+
+    change_tilt()
 
 controller.A.on_event(
     ControllerButtonEvent.PRESSED,
