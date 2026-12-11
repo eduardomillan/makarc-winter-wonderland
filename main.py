@@ -40,31 +40,22 @@ def on_hit_wall(sprite, location):
     active.set_kind(SpriteKind.Active)
 scene.on_hit_wall(SpriteKind.Active, on_hit_wall)
 
-# Copos que atrapa el activo
-
-# Vidas: se pierde una vida por cada copo que sale sin ser atrapado
-caught = False
-
-
-def on_on_overlap(sprite2, other_sprite):
-    global caught
-    caught = True
+# Copos blancos: el activo los atrapa y suma 1 punto
+def on_white_overlap(sprite2, other_sprite):
     other_sprite.destroy()
     info.change_score_by(1)
 
 
-sprites.on_overlap(SpriteKind.Active, SpriteKind.projectile, on_on_overlap)
+sprites.on_overlap(SpriteKind.Active, SpriteKind.projectile, on_white_overlap)
 
 
-def on_destroyed(sprite):
-    global caught
-    if caught:
-        caught = False
-    else:
-        info.change_life_by(-1)
+# Copos rojos: tocarlos quita una vida
+def on_red_overlap(sprite2, other_sprite):
+    other_sprite.destroy()
+    info.change_life_by(-1)
 
 
-sprites.on_destroyed(SpriteKind.projectile, on_destroyed)
+sprites.on_overlap(SpriteKind.Active, SpriteKind.enemy, on_red_overlap)
 
 
 def on_life_zero():
@@ -111,13 +102,17 @@ def on_update_interval():
     global snowflake
     # Dificultad progresiva: cada 10 puntos los copos van más rápidos (máximo 250)
     velocidad = min(125 + info.score() // 10 * 20, 250)
-    snowflake = sprites.create_projectile_from_side(simplified.choose_random_image(assets.image("""
+    rojo = randint(1, 3) == 1
+    if rojo:
+        imagen = assets.image("snowflake3")
+    else:
+        imagen = simplified.choose_random_image(assets.image("""
                 snowflake2
-                """),
-            assets.image("""
+                """), assets.image("""
                 snowflake1
-                """)),
-        randint(-velocidad, velocidad),
-        0)
+                """))
+    snowflake = sprites.create_projectile_from_side(imagen, randint(-velocidad, velocidad), 0)
+    if rojo:
+        snowflake.set_kind(SpriteKind.enemy)
     snowflake.y = randint(30, 80)
 game.on_update_interval(300, on_update_interval)

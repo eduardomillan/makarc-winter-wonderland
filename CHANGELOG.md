@@ -8,6 +8,13 @@ Categorías: **Añadido** (funciones nuevas), **Cambiado** (comportamiento o est
 
 ## [Sin publicar]
 
+### Añadido
+- Copos rojos (1 de cada 3): tocarlos quita una vida. Los blancos siguen sumando 1 punto al atraparlos.
+
+### Cambiado
+- El copo rojo usa el asset `snowflake3` (rama `red-snowflake`, integrado en `images.g.ts` e `images.g.jres`) en vez de un bitmap en `main.py`.
+- Las vidas ya no se pierden por dejar pasar copos: solo se pierden al tocar uno rojo.
+
 ## [0.4] - 2026-12-11
 
 ### Añadido
