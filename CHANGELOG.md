@@ -8,6 +8,9 @@ Categorías: **Añadido** (funciones nuevas), **Cambiado** (comportamiento o est
 
 ## [Sin publicar]
 
+### Añadido
+- Efectos de sonido: melodía al atrapar un copo blanco y melodía de caída al tocar uno rojo.
+
 ## [0.5] - 2026-12-11
 
 ### Añadido
