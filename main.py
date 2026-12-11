@@ -18,7 +18,7 @@ leftie = sprites.create(img("""
     . . . 5 5 . . .
 """), SpriteKind.player)
 
-leftie.set_position(50, 100)
+leftie.set_position(20, 7)
 
 # Jugador derecho
 rightie = sprites.create(img("""
@@ -32,7 +32,7 @@ rightie = sprites.create(img("""
     . . . 5 5 . . .
 """), SpriteKind.player)
 
-rightie.set_position(110, 100)
+rightie.set_position(140, 104)
 
 # Marcador
 info.set_score(0)
@@ -43,11 +43,11 @@ rightie.ay = 300
 
 
 def on_a_pressed():
-    if leftie.y >= 100:
-        leftie.vy = -120
+    if leftie.bottom >= 104:
+        leftie.vy = -250
 
-    if rightie.y >= 100:
-        rightie.vy = -120
+    if rightie.bottom >= 104:
+        rightie.vy = -250
 
 controller.A.on_event(
     ControllerButtonEvent.PRESSED,
@@ -100,12 +100,12 @@ game.on_update_interval(
 # Simular suelo
 def on_forever():
 
-    if leftie.y > 100:
-        leftie.y = 100
+    if leftie.y > 104:
+        leftie.y = 104
         leftie.vy = 0
 
-    if rightie.y > 100:
-        rightie.y = 100
+    if rightie.y > 104:
+        rightie.y = 104
         rightie.vy = 0
 
 forever(on_forever)
