@@ -8,6 +8,9 @@ Categorías: **Añadido** (funciones nuevas), **Cambiado** (comportamiento o est
 
 ## [Sin publicar]
 
+### Añadido
+- Temporizador: la duración de la partida está en la constante `DURACION` (15 s).
+
 ## [0.1] - 2026-12-11
 
 ### Cambiado

@@ -72,9 +72,12 @@ seesaw = sprites.create(assets.image("""
     tiltRight
     """), SpriteKind.player)
 seesaw.bottom = 120
+# Temporizador: duración de la partida en segundos
+DURACION = 15
+
 # Inicio
 game.splash("Press the (A) button to", "jump and catch snowflakes!")
-info.start_countdown(15)
+info.start_countdown(DURACION)
 # Crear copos de nieve que vuelan desde un lateral
 
 def on_update_interval():
