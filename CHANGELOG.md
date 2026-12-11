@@ -8,10 +8,8 @@ Categorías: **Añadido** (funciones nuevas), **Cambiado** (comportamiento o est
 
 ## [Sin publicar]
 
-### Añadido
-- Balancín (`seesaw`) en `main.py`: cambia de imagen (`tiltRight`, `tiltLeft`, `lessTilt`) cada 2 s y al pulsar A.
-
 ### Cambiado
+- `main.py` sigue el juego original del tutorial: personaje activo que rebota en las plataformas, balancín que cambia de imagen (`tiltRight`, `tiltLeft`, `lessTilt`) al chocar, copos como proyectiles y cuenta atrás de 15 s.
 - Posiciones iniciales de `leftie` (20, 7) y `rightie` (140, 104), como en el tutorial.
 - Suelo en `y = 104` para ambos sprites.
 - El salto se activa desde el suelo (`bottom >= 104`) con `vy = -250`.
@@ -19,3 +17,4 @@ Categorías: **Añadido** (funciones nuevas), **Cambiado** (comportamiento o est
 
 ### Eliminado
 - `main.ts`: el proyecto se programa solo en Python (`main.py`).
+- `tutorial.custom.ts`: su lógica pasa a `main.py` y se quita de `files` en `pxt.json`.

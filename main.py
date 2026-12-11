@@ -1,128 +1,81 @@
 @namespace
 class SpriteKind:
-    Snowflake = SpriteKind.create()
+    Snowperson = SpriteKind.create()
+    Active = SpriteKind.create()
 
 
-# Fondo
-scene.set_background_color(15)
+# Fondo y mapa
+scene.set_background_color(8)
+tiles.set_current_tilemap(tilemap("level1"))
 
-# Jugador izquierdo
-leftie = sprites.create(img("""
-    . . . 5 5 . . .
-    . . 5 1 1 5 . .
-    . . 5 1 1 5 . .
-    . . . 5 5 . . .
-    . . 5 5 5 5 . .
-    . 5 5 5 5 5 5 .
-    . . 5 5 5 5 . .
-    . . . 5 5 . . .
-"""), SpriteKind.player)
-
+# Personajes (solo el activo puede saltar y rebotar)
+leftie = sprites.create(assets.image("leftie"), SpriteKind.Active)
 leftie.set_position(20, 7)
-
-# Jugador derecho
-rightie = sprites.create(img("""
-    . . . 5 5 . . .
-    . . 5 1 1 5 . .
-    . . 5 1 1 5 . .
-    . . . 5 5 . . .
-    . . 5 5 5 5 . .
-    . 5 5 5 5 5 5 .
-    . . 5 5 5 5 . .
-    . . . 5 5 . . .
-"""), SpriteKind.player)
-
+rightie = sprites.create(assets.image("rightie"), SpriteKind.Snowperson)
 rightie.set_position(140, 104)
+active = leftie
 
-# Balancín: cambia de posición cada 2 segundos o al pulsar A
-TILTS = ["tiltRight", "tiltLeft", "lessTilt"]
-tilt_index = 0
-seesaw = sprites.create(assets.image(TILTS[0]), SpriteKind.default)
+# Balancín: cambia de imagen cuando el activo cae sobre una plataforma
+seesaw = sprites.create(assets.image("tiltRight"), SpriteKind.Player)
 seesaw.bottom = 120
 
 
-def change_tilt():
-    global tilt_index
-    tilt_index = (tilt_index + 1) % 3
-    seesaw.set_image(assets.image(TILTS[tilt_index]))
-
-
-game.on_update_interval(2000, change_tilt)
-
-# Marcador
-info.set_score(0)
-
-# Salto
-leftie.ay = 300
-rightie.ay = 300
-
-
+# Salto del activo con el botón A
 def on_a_pressed():
-    if leftie.bottom >= 104:
-        leftie.vy = -250
-
-    if rightie.bottom >= 104:
-        rightie.vy = -250
-
-    change_tilt()
-
-controller.A.on_event(
-    ControllerButtonEvent.PRESSED,
-    on_a_pressed
-)
+    if active.bottom < 33:
+        active.vy = 250
 
 
-# Atrapar copos
-def on_overlap(player, snowflake):
+controller.A.on_event(ControllerButtonEvent.PRESSED, on_a_pressed)
+
+
+# Copos que atrapa el activo
+def on_overlap(sprite, other_sprite):
+    other_sprite.destroy()
     info.change_score_by(1)
-    snowflake.destroy(effects.disintegrate, 100)
-
-sprites.on_overlap(
-    SpriteKind.player,
-    SpriteKind.Snowflake,
-    on_overlap
-)
 
 
-# Crear copos de nieve
-def create_snowflake():
+sprites.on_overlap(SpriteKind.Active, SpriteKind.Projectile, on_overlap)
 
-    snowflake = sprites.create(img("""
-        . . 1 . .
-        . 1 1 1 .
-        1 1 1 1 1
-        . 1 1 1 .
-        . . 1 . .
-    """),
-    SpriteKind.Snowflake)
 
-    vx = randint(-125, 125)
-    snowflake.set_velocity(vx, 0)
+# Fin de la cuenta atrás
+def on_countdown_end():
+    game.game_over(True)
 
+
+info.on_countdown_end(on_countdown_end)
+
+
+# Rebote en las plataformas y cambio de personaje activo
+def on_hit_wall(sprite, location):
+    global active
+    sprite.vy = 0
+    if tiles.tile_at_location_equals(location, assets.tile("platform1")):
+        active = rightie
+        sprite.set_kind(SpriteKind.Snowperson)
+        seesaw.set_image(assets.image("tiltLeft"))
+    elif tiles.tile_at_location_equals(location, assets.tile("platform2")):
+        active = leftie
+        sprite.set_kind(SpriteKind.Snowperson)
+        seesaw.set_image(assets.image("lessTilt"))
+    active.vy = -250
+    active.set_kind(SpriteKind.Active)
+
+
+scene.on_hit_wall(SpriteKind.Active, on_hit_wall)
+
+
+# Crear copos de nieve que vuelan desde un lateral
+def on_update_interval():
+    snowflake = sprites.create_projectile_from_side(
+        simplified.choose_random_image(assets.image("snowflake2"), assets.image("snowflake1")),
+        randint(-125, 125),
+        0)
     snowflake.y = randint(30, 80)
 
-    if vx > 0:
-        snowflake.x = 0
-    else:
-        snowflake.x = 160
 
-    snowflake.set_flag(SpriteFlag.AUTO_DESTROY, True)
+game.on_update_interval(300, on_update_interval)
 
-game.on_update_interval(
-    300,
-    create_snowflake
-)
-
-
-# Simular suelo
-def on_forever():
-
-    if leftie.y > 104:
-        leftie.y = 104
-        leftie.vy = 0
-
-    if rightie.y > 104:
-        rightie.y = 104
-        rightie.vy = 0
-
-forever(on_forever)
+# Inicio
+game.splash("Press the (A) button to", "jump and catch snowflakes!")
+info.start_countdown(15)

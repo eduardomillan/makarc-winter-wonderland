@@ -13,7 +13,6 @@
         "tilemap.g.ts",
         "images.g.jres",
         "images.g.ts",
-        "tutorial.custom.ts",
         "main.py"
     ],
     "testFiles": [
