@@ -9,6 +9,11 @@ Categorías: **Añadido** (funciones nuevas), **Cambiado** (comportamiento o est
 ## [Sin publicar]
 
 ### Añadido
+- Vidas: 3 vidas; se pierde una al salir un copo sin atrapar y la partida acaba al llegar a 0.
+
+## [0.2] - 2026-12-11
+
+### Añadido
 - Temporizador: la duración de la partida está en la constante `DURACION` (15 s).
 
 ## [0.1] - 2026-12-11
