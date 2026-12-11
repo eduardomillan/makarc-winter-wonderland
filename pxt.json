@@ -1,6 +1,6 @@
 {
     "name": "makarc-winter-wonderland",
-    "version": "0.4",
+    "version": "0.5",
     "description": "",
     "dependencies": {
         "device": "*",

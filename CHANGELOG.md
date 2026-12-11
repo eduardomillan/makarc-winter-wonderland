@@ -8,6 +8,8 @@ Categorías: **Añadido** (funciones nuevas), **Cambiado** (comportamiento o est
 
 ## [Sin publicar]
 
+## [0.5] - 2026-12-11
+
 ### Añadido
 - Copos rojos (1 de cada 3): tocarlos quita una vida. Los blancos siguen sumando 1 punto al atraparlos.
 
